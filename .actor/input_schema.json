@@ -1,0 +1,123 @@
+{
+  "title": "Hacker News Scraper Input",
+  "description": "Configure what to scrape from Hacker News — top stories, new stories, best stories, Ask HN, Show HN, jobs, search, user profiles, or specific items.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "scrapeType": {
+      "title": "Scrape Type",
+      "description": "What type of content to scrape from Hacker News. Choose a story feed (top, new, best, ask, show, jobs), search for content via Algolia, look up specific users, or fetch individual items by ID.",
+      "type": "string",
+      "enum": [
+        "topStories",
+        "newStories",
+        "bestStories",
+        "askStories",
+        "showStories",
+        "jobStories",
+        "search",
+        "user",
+        "item"
+      ],
+      "default": "topStories",
+      "editor": "select",
+      "prefill": "topStories"
+    },
+    "maxItems": {
+      "title": "Max Items",
+      "description": "Maximum number of stories or items to return. Applies to story feeds and search results. Higher values take longer but return more data.",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "includeComments": {
+      "title": "Include Comments",
+      "description": "Fetch and include the full comment tree for each story. Disabling this significantly speeds up scraping when you only need story metadata.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "maxCommentsPerItem": {
+      "title": "Max Comments Per Item",
+      "description": "Maximum number of comments to fetch per story. Comments are fetched in order of the thread tree (top-level first, then replies). Use lower values for faster runs.",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000,
+      "editor": "number"
+    },
+    "commentDepth": {
+      "title": "Comment Depth",
+      "description": "Maximum depth of nested replies to follow in comment threads. Depth 1 = top-level comments only. Depth 5 = up to 4 levels of nested replies.",
+      "type": "integer",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "editor": "number"
+    },
+    "searchQuery": {
+      "title": "Search Query",
+      "description": "Search query string for finding stories and comments via the Algolia HN Search API. Required when scrapeType is 'search'. Supports standard search operators.",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "searchTags": {
+      "title": "Search Tags",
+      "description": "Filter search results by content type. Only applies when scrapeType is 'search'. Leave empty to search all content types.",
+      "type": "string",
+      "enum": [
+        "story",
+        "comment",
+        "poll",
+        "job"
+      ],
+      "editor": "select"
+    },
+    "usernames": {
+      "title": "Usernames",
+      "description": "List of HN usernames to look up. Required when scrapeType is 'user'. Returns profile info including karma, about text, and recent submissions.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "editor": "stringList"
+    },
+    "itemIds": {
+      "title": "Item IDs",
+      "description": "List of HN item IDs to fetch directly. Required when scrapeType is 'item'. Accepts story, comment, job, poll, or poll option IDs.",
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "editor": "json"
+    },
+    "minScore": {
+      "title": "Minimum Score",
+      "description": "Only include items with a score (upvotes) greater than or equal to this value. Useful for filtering out low-quality content.",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number"
+    },
+    "minComments": {
+      "title": "Minimum Comments",
+      "description": "Only include stories with at least this many comments (descendants). Useful for finding highly-discussed topics.",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number"
+    },
+    "sortBy": {
+      "title": "Sort By",
+      "description": "How to sort the output results. 'score' sorts by upvotes (highest first), 'date' sorts by newest first, 'comments' sorts by most-discussed first.",
+      "type": "string",
+      "enum": [
+        "score",
+        "date",
+        "comments"
+      ],
+      "default": "score",
+      "editor": "select"
+    }
+  }
+}

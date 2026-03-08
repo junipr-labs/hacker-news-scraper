@@ -1,0 +1,25 @@
+{
+  "name": "@junipr/hacker-news-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scrape Hacker News stories, comments, user profiles, and search results via the official Firebase API. Full comment threading, markdown output, and Algolia search support.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^20.0.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}

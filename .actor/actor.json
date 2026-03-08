@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "hacker-news-scraper",
+  "title": "Hacker News Scraper",
+  "description": "Scrape Hacker News stories, comments, user profiles, and search results via the official Firebase API. Full comment threading, markdown output, and Algolia search support.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "meta": {
+    "categories": ["SOCIAL_MEDIA", "EXTRACTION"],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 1024,
+      "timeoutSecs": 3600
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

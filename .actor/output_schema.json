@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Hacker News Scraper Output",
+  "description": "Scraped Hacker News stories, comments, user profiles, or search results with full threading and metadata.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Scraped Results",
+      "description": "Stories, comments, user profiles, or search results from Hacker News with full metadata and comment threading.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

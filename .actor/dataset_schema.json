@@ -1,0 +1,111 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "title": "ID",
+        "description": "Hacker News item ID",
+        "example": 12345678
+      },
+      "type": {
+        "type": "string",
+        "title": "Type",
+        "description": "Item type: story, comment, job, poll, or pollopt",
+        "example": "story"
+      },
+      "title": {
+        "type": "string",
+        "title": "Title",
+        "description": "Story or job title",
+        "example": "Show HN: A new open-source tool for web scraping"
+      },
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "External URL linked by the story",
+        "example": "https://example.com/article"
+      },
+      "text": {
+        "type": "string",
+        "title": "Text (HTML)",
+        "description": "HTML body content for text posts, comments, and jobs",
+        "example": "<p>This is a comment with <a href=\"https://example.com\">a link</a>.</p>"
+      },
+      "textMarkdown": {
+        "type": "string",
+        "title": "Text (Markdown)",
+        "description": "Body content converted to clean markdown, optimized for LLM consumption",
+        "example": "This is a comment with [a link](https://example.com)."
+      },
+      "by": {
+        "type": "string",
+        "title": "Author",
+        "description": "HN username of the item author",
+        "example": "pg"
+      },
+      "score": {
+        "type": "integer",
+        "title": "Score",
+        "description": "Upvote score of the item",
+        "example": 142
+      },
+      "time": {
+        "type": "integer",
+        "title": "Time (Unix)",
+        "description": "Unix timestamp when the item was created",
+        "example": 1710150000
+      },
+      "timeISO": {
+        "type": "string",
+        "title": "Time (ISO)",
+        "description": "ISO 8601 timestamp when the item was created",
+        "example": "2026-03-11T12:00:00.000Z"
+      },
+      "descendants": {
+        "type": "integer",
+        "title": "Comment Count",
+        "description": "Total number of comments on the story",
+        "example": 50
+      },
+      "comments": {
+        "type": "array",
+        "title": "Comments",
+        "description": "Nested comment tree with recursive replies",
+        "items": {
+          "type": "object"
+        }
+      },
+      "hnUrl": {
+        "type": "string",
+        "title": "HN URL",
+        "description": "Direct link to the item on Hacker News",
+        "example": "https://news.ycombinator.com/item?id=12345678"
+      }
+    },
+    "required": ["id", "type"]
+  },
+  "views": {
+    "overview": {
+      "title": "Hacker News Data",
+      "description": "Overview of scraped Hacker News content",
+      "transformation": {
+        "fields": ["type", "title", "by", "score", "descendants", "url", "hnUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": { "label": "Type", "format": "text" },
+          "title": { "label": "Title", "format": "text" },
+          "by": { "label": "Author", "format": "text" },
+          "score": { "label": "Score", "format": "number" },
+          "descendants": { "label": "Comments", "format": "number" },
+          "url": { "label": "Link", "format": "link" },
+          "hnUrl": { "label": "HN Link", "format": "link" }
+        }
+      }
+    }
+  }
+}
